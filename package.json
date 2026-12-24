@@ -1,0 +1,18 @@
+{
+  "name": "leilao-natal",
+  "version": "0.1.0",
+  "description": "Mini leilão de Natal, feito para funcionar com internet ruim",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test test/*.test.js",
+    "deploy": "npm test && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "uqr": "^0.1.3"
+  }
+}

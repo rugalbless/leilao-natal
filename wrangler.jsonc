@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leilao-natal",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  // O site é estático; só /api/* passa pelo Worker.
+  "assets": {
+    "directory": "public",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Cada leilão é um Durable Object. Classes SQLite são as liberadas no plano gratuito.
+  "durable_objects": { "bindings": [{ "name": "SALA", "class_name": "Sala" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }],
+  "observability": { "enabled": true }
+}
