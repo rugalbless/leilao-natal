@@ -1,6 +1,6 @@
 // Guarda o site no celular: abre na hora mesmo com internet ruim ou sem internet, e se atualiza por trás.
 const CACHE = "leilao-v1";
-const SHELL = ["/", "/app.js", "/core.js", "/style.css", "/icon.svg"];
+const SHELL = ["/", "/app.js", "/core.js", "/art.js", "/style.css", "/icon.svg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

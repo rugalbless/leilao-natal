@@ -1,4 +1,5 @@
 import { apply, high, left, minBid, MODES, RuleError, spent } from "./core.js";
+import { art } from "./art.js";
 
 const app = document.getElementById("app");
 const toastEl = document.getElementById("toast");
@@ -155,6 +156,7 @@ function connect() {
       toast(m.msg);
     } else if (m.t === "s") {
       room.base = m.s;
+      if (m.s.cur) ui.lastItem = m.s.cur.item;
       room.who = m.who;
       if (m.ack) room.queue = room.queue.filter((q) => q.id !== m.ack);
       if (!room.online) {
@@ -224,7 +226,7 @@ const readConfig = (f) => ({ title: f.get("title"), mode: f.get("mode"), ownMone
 
 function homeView() {
   const mine = store.get("meus") ?? [];
-  return `<header><h1>Leilão de Natal</h1></header>
+  return `${art.lights}${art.scene}<header><h1>Leilão de Natal</h1></header>
   <form data-do="enter">
     <label>Código do leilão<input name="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" required></label>
     <button class="main wide">Entrar</button>
@@ -240,7 +242,7 @@ function homeView() {
 const header = (s) => {
   const n = room.queue.length;
   const label = room.online ? (n ? "Enviando…" : "Conectado") : "Sem conexão";
-  return `<header><h1>${esc(s.title)}</h1><span class="net ${room.online ? "" : "off"}">${label}</span></header>`;
+  return `${art.lights}<header><h1>${esc(s.title)}</h1><span class="net ${room.online ? "" : "off"}">${label}</span></header>`;
 };
 const nameOf = (s, id) => esc(s.people.find((p) => p.id === id)?.name ?? "Alguém");
 const calls = ["", "Dou-lhe uma…", "Dou-lhe duas…"];
@@ -270,7 +272,7 @@ function guestView(s) {
   const me = s.people.find((p) => p.id === room.who);
   if (!me) {
     const joining = room.queue.some((q) => q.a.type === "join");
-    return `${header(s)}
+    return `${header(s)}${s.cur ? "" : art.scene}
     <form data-do="join">
       <label>Seu nome<input name="name" maxlength="24" autocomplete="given-name" required></label>
       ${s.ownMoney ? `<label>Quanto você vai ter para gastar?<input name="total" inputmode="numeric" required></label>` : `<p class="muted">Você começa com ${R(s.initial)}.</p>`}
@@ -280,10 +282,12 @@ function guestView(s) {
   }
   const money = left(s, me);
   const mine = s.items.filter((i) => i.winner === me.id);
+  const last = s.items.find((i) => i.id === ui.lastItem);
+  const justWon = last?.winner === me.id;
   return `${header(s)}
   <div class="row"><span class="grow">${esc(me.name)}</span><span>Você tem <b class="num">${R(money)}</b></span></div>
   <div style="height:16px"></div>
-  ${s.cur ? nowCard(s) + bidBox(s, me, money) : `<section class="now"><h1>Aguarde o próximo prêmio</h1><p class="muted">Quando o narrador abrir, ele aparece aqui.</p></section>`}
+  ${s.cur ? nowCard(s) + bidBox(s, me, money) : `<section class="now">${justWon ? art.snowman : art.gift}${justWon ? `<p class="leader">Você arrematou ${esc(last.name)}!</p>` : "<h1>Aguarde o narrador</h1>"}<p class="muted">O próximo prêmio aparece aqui quando o narrador abrir.</p></section>`}
   ${s.cur?.revealed ? envelopes(s) : ""}
   ${mine.length ? `<h2>Você ganhou</h2><ul>${mine.map((i) => `<li><span class="grow">${esc(i.name)}</span><span class="num">${R(i.price)}</span></li>`).join("")}</ul>` : ""}
   ${soldList(s)}`;
@@ -322,7 +326,7 @@ function auctionTab(s) {
     const wait = s.items.filter((i) => i.status === "espera");
     return `${s.people.length ? "" : `<p>Ninguém entrou ainda. Passe o código <b>${code}</b> ou adicione em Pessoas.</p>`}
     ${wait.length ? `<h2>Qual prêmio vai agora?</h2><ul>${wait.map((i) => `<li><span class="grow">${esc(i.name)}<small>A partir de ${R(i.start)}</small></span><button class="main" data-do="open" data-item="${i.id}">Abrir</button></li>`).join("")}</ul>` : `<p>Nenhum prêmio na fila.</p><button data-do="tab" data-tab="premios">Adicionar prêmios</button>`}
-    ${soldList(s, true)}`;
+    ${soldList(s, true)}${art.trees}`;
   }
   const h = high(s);
   const waiting = room.queue.some((q) => waits(s, q.a));
@@ -384,9 +388,9 @@ function settingsTab(s) {
 
 function render() {
   if (!code) return show(homeView());
-  if (room.gone) return show(`<header><h1>Leilão não encontrado</h1></header><p>Confira o código <b>${code}</b> com o narrador.</p><button data-do="home">Voltar</button>`);
+  if (room.gone) return show(`${art.lights}${art.trees}<header><h1>Leilão não encontrado</h1></header><p>Confira o código <b>${code}</b> com o narrador.</p><button data-do="home">Voltar</button>`);
   const s = current();
-  if (!s) return show(`<header><h1>Leilão ${code}</h1></header><p class="muted">${tries > 1 ? "A internet está fraca. Continuo tentando…" : "Conectando…"}</p>`);
+  if (!s) return show(`${art.lights}${art.trees}<header><h1>Leilão ${code}</h1></header><p class="muted">${tries > 1 ? "A internet está fraca. Continuo tentando…" : "Conectando…"}</p>`);
   document.title = s.title;
   show(room.who === "narrador" ? narratorView(s) : guestView(s));
 }

@@ -73,3 +73,22 @@ summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--green
 
 #toast { position: fixed; left: 16px; right: 16px; bottom: 20px; max-width: 568px; margin: 0 auto; background: var(--ink); color: var(--bg); padding: 14px 16px; border-radius: 8px; visibility: hidden; }
 #toast.show { visibility: visible; }
+
+/* Enfeites em ASCII */
+:root { --gold: light-dark(#9a6a00, #f2c14e); --blue: light-dark(#2b64a8, #86b8f0); --snow: light-dark(#8b9c93, #7d8f86); }
+.art { text-align: left; font: 700 min(14px, calc((100vw - 32px) / 24))/1.15 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; width: max-content; max-width: 100%; margin: 12px auto 16px; overflow: hidden; color: var(--muted); user-select: none; }
+.art i, .lights i { font-style: normal; }
+.leaf { color: var(--green); }
+.ball { color: var(--red); }
+.gold { color: var(--gold); }
+.snow { color: var(--snow); }
+.lights { display: flex; justify-content: center; overflow: hidden; margin: -6px 0 12px; font: 700 15px/1.2 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; color: var(--green); user-select: none; }
+.b0 { color: var(--red); }
+.b1 { color: var(--gold); }
+.b2 { color: var(--blue); }
+.b3 { color: var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+  .lights i { animation: blink 2.4s steps(1) infinite; }
+  .lights .b1, .lights .b3 { animation-delay: -1.2s; }
+  @keyframes blink { 50% { opacity: .3; } }
+}
