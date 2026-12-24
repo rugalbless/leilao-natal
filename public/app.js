@@ -4,7 +4,7 @@ import { art } from "./art.js";
 const app = document.getElementById("app");
 const toastEl = document.getElementById("toast");
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const R = (n) => `N$ ${Number(n).toLocaleString("pt-BR")}`;
+const R = (n) => `N$\u00a0${Number(n).toLocaleString("pt-BR")}`;
 const newId = (bytes = 8) => Array.from(crypto.getRandomValues(new Uint8Array(bytes)), (b) => b.toString(16).padStart(2, "0")).join("");
 const int = (v) => (String(v ?? "").trim() === "" ? "" : Number(String(v).replace(/\./g, "")));
 
@@ -285,8 +285,7 @@ function guestView(s) {
   const last = s.items.find((i) => i.id === ui.lastItem);
   const justWon = last?.winner === me.id;
   return `${header(s)}
-  <div class="row"><span class="grow">${esc(me.name)}</span><span>Você tem <b class="num">${R(money)}</b></span></div>
-  <div style="height:16px"></div>
+  <div class="row me"><span>${esc(me.name)}</span><span>Você tem <b class="num">${R(money)}</b></span></div>
   ${s.cur ? nowCard(s) + bidBox(s, me, money) : `<section class="now">${justWon ? art.snowman : art.gift}${justWon ? `<p class="leader">Você arrematou ${esc(last.name)}!</p>` : "<h1>Aguarde o narrador</h1>"}<p class="muted">O próximo prêmio aparece aqui quando o narrador abrir.</p></section>`}
   ${s.cur?.revealed ? envelopes(s) : ""}
   ${mine.length ? `<h2>Você ganhou</h2><ul>${mine.map((i) => `<li><span class="grow">${esc(i.name)}</span><span class="num">${R(i.price)}</span></li>`).join("")}</ul>` : ""}

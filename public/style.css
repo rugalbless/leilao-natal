@@ -92,3 +92,25 @@ summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--green
   .lights .b1, .lights .b3 { animation-delay: -1.2s; }
   @keyframes blink { 50% { opacity: .3; } }
 }
+
+/* Telas estreitas e celular deitado */
+.me { flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-bottom: 16px; }
+.me > span { overflow-wrap: anywhere; }
+.amount { font-size: clamp(1.9rem, 12vw, 2.8rem); }
+.three button { padding: 8px 4px; min-width: 0; }
+@media (max-width: 340px) {
+  nav button { font-size: .85rem; }
+  .three button { font-size: .88rem; }
+  .now { padding: 16px 12px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #app { padding-top: 8px; }
+  header { margin-bottom: 4px; }
+  .me { margin-bottom: 8px; }
+  h1 { font-size: 1.25rem; }
+  .now { padding: 10px 16px; margin-bottom: 10px; }
+  .now h1 { margin-bottom: 4px; }
+  .now p { margin: 2px 0; }
+  .now .amount { font-size: 2rem; }
+  button.big { min-height: 56px; }
+}
